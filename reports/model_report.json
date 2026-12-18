@@ -1,0 +1,53 @@
+{
+  "source_sha256": "6b23caf68bca17e4e052a0e933fa83bce505126770819f57ebc1c2204528bfa9",
+  "sklearn_version": "1.9.1",
+  "training_rows": 1956,
+  "test_labeled_rows": 501,
+  "strategy_sessions": 502,
+  "threshold": 0.5,
+  "cost_bps_per_side": 5,
+  "models": {
+    "logistic_regression": {
+      "accuracy": 0.5269461077844312,
+      "balanced_accuracy": 0.5231958762886597,
+      "roc_auc": 0.5247913598429063,
+      "confusion_matrix_actual_rows_predicted_columns_0_1": [
+        [
+          105,
+          105
+        ],
+        [
+          132,
+          159
+        ]
+      ],
+      "positive_predictions": 264,
+      "gross_strategy_return": 0.2112711396594953,
+      "net_strategy_return": 0.08832909303550207,
+      "held_fraction": 0.5258964143426295,
+      "one_way_trades": 214
+    },
+    "random_forest": {
+      "accuracy": 0.47305389221556887,
+      "balanced_accuracy": 0.490058910162003,
+      "roc_auc": 0.4665521191294387,
+      "confusion_matrix_actual_rows_predicted_columns_0_1": [
+        [
+          125,
+          85
+        ],
+        [
+          179,
+          112
+        ]
+      ],
+      "positive_predictions": 197,
+      "gross_strategy_return": 0.10932604555523828,
+      "net_strategy_return": 0.049946184682593486,
+      "held_fraction": 0.39243027888446214,
+      "one_way_trades": 110
+    }
+  },
+  "constant_training_majority_accuracy": 0.5808383233532934,
+  "prediction_agreement": 0.5788423153692615
+}

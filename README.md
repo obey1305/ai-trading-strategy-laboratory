@@ -135,3 +135,42 @@ Yahoo data downloaded on 2026-12-19 provides 243 evaluation sessions, **2026-01-
 At the fixed 5-bps-per-side cost, the ML challenger leads by **0.0634 percentage points**, approximately 0.63 currency units per 1,000 initially invested. It was invested for 95.47% of sessions, compared with the execution-matched benchmark's 99.18%. This narrow advantage in one partial-year, single-ETF sample does **not** establish reliable or statistically significant outperformance; modest additional execution costs or data differences could erase it. No parameters were changed after seeing this holdout. It is now inspected and cannot serve as independent confirmation for subsequent tuning.
 
 Committed `reports/fresh_evaluation_report.json` records metrics and the protocol, model and source checksums. Local `data/SPY_fresh_2026.csv` and its metadata preserve the downloaded snapshot; `results/fresh_predictions.csv` and `results/fresh_*_strategy.csv` preserve forecasts, signals and trading ledgers. Vendor-adjusted historical data remains retrospective. There is still no guarantee of future performance.
+
+## Broader new-asset historical robustness test
+
+`reports/broad_evaluation_plan.json` was frozen in commit `c0d1b53` before accessing this panel. The fixed universe is **VTI, QQQ, IWM, EFA, EEM, TLT, IEF, GLD, VNQ, HYG and LQD**, spanning domestic/international equities, government/corporate bonds, gold and real estate. Previously inspected SPY is excluded. No model fitting, threshold selection, asset removal or date-window adjustment occurs in the evaluator. Run `python -m scripts.evaluate_broad`; cached source snapshots are reused and checksummed. Missing assets or mismatched calendars cause failure instead of silent exclusion.
+
+Each ETF has **745 sessions, 2024-01-02 through 2026-12-18**, totaling **8,195 asset-session observations**, with 2023 used for feature warmup only. The saved pre-2024 model is applied unchanged across assets. Both portfolios allocate equal initial capital to all 11 ETF sleeves, without rebalancing between sleeves. Each sleeve follows the previously frozen delayed execution, initial cash, final liquidation, and 5-bps-per-side cost rules. The benchmark remains continuously invested between its delayed entry and final liquidation. ETF distributions are reflected through provider-adjusted prices; cash earns zero.
+
+| Portfolio | Cumulative net return | Maximum drawdown | Annualized Sharpe (rf=0) |
+| --- | ---: | ---: | ---: |
+| Frozen ML challenger | 27.46% | -9.64% | 0.848 |
+| Buy-and-hold | 35.91% | -11.65% | 0.959 |
+
+The ML portfolio trails by **8.45 percentage points**. It lags on **7 ETFs**, matches on **4**, and beats none; numerical differences below 0.00000001 percentage points count as ties.
+
+| ETF | ML net return | Buy-and-hold | Difference (percentage points) |
+| --- | ---: | ---: | ---: |
+| VTI | 57.19% | 59.35% | -2.16 |
+| QQQ | 43.69% | 72.48% | -28.79 |
+| IWM | 40.16% | 41.95% | -1.79 |
+| EFA | 22.02% | 44.04% | -22.02 |
+| EEM | 36.40% | 54.15% | -17.74 |
+| TLT | -7.38% | -7.38% | 0.00 |
+| IEF | 5.74% | 5.74% | 0.00 |
+| GLD | 63.94% | 76.42% | -12.48 |
+| VNQ | 14.52% | 22.46% | -7.94 |
+| HYG | 18.04% | 18.04% | 0.00 |
+| LQD | 7.77% | 7.77% | 0.00 |
+
+### Uncertainty and what the sample can establish
+
+The predefined primary uncertainty calculation uses **10,000 paired circular-block bootstrap samples**, seed 42, block length 20 sessions. Identical date indices are sampled for ML, benchmark, and every asset, so correlated ETFs are not treated as independent replications. Resampled daily return vectors are compounded within each sleeve and terminal wealth is averaged across sleeves. The percentile 95% interval for ML minus benchmark cumulative return is **[-21.35, -0.03] percentage points**. The predefined longer-block sensitivity (60 sessions) gives **[-19.70, +0.27] points**. The latter includes zero; there is no robust positive edge, and even a statistical claim of underperformance depends on the dependence assumption.
+
+These are conditional intervals for realized strategy-return vectors, not synthetic executable trading paths. They assume approximate stationarity and sufficiently short dependence, and do not correct for the full history of strategy research. Background on circular blocks and stationarity assumptions: [arch time-series bootstrap documentation](https://bashtage.github.io/arch/bootstrap/timeseries-bootstraps.html).
+
+**8,195 rows are not 8,195 independent market experiments.** All ETFs share 745 trading dates and many share holdings or macroeconomic exposures. The period overlaps the earlier SPY evaluation, so the assets were new but the market regime was not wholly new. This is external-asset generalization evidence, not a longer untouched SPY track record. Testing on surviving, currently chosen ETFs also limits inference about a historical investable universe. The training domain is SPY; transferring the same model to other asset classes is an explicit robustness experiment, not evidence that it was trained for those assets.
+
+There is no defensible universal row count that guarantees reliable performance. This broader test does **not** establish superiority; the earlier 0.0634-point SPY advantage did not generalize. More favorable-data searching would weaken the evidence. Further claims need a specified economically meaningful effect, a prospective testing protocol, and additional independent future market experience. This panel is now inspected and cannot be reused as an untouched confirmation after tuning. Retrospective adjustments and simplified execution/cost assumptions still apply.
+
+Machine-readable results are in `reports/broad_evaluation_report.json`. Local `data/broad_holdout/` retains all 11 source snapshots and metadata. `results/broad_*` contains per-asset forecasts, trading ledgers, portfolio equity and a standalone interactive `broad_comparison.html`. Sixteen tests pass, including paired-bootstrap reproducibility, known compounding results, zero differences for identical strategies, and unchanged interval width when an asset is duplicated. Snapshot hashes, the frozen model hash, all 22 ledgers, date bounds and metric reconciliations were also checked.

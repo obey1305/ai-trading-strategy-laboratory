@@ -1,0 +1,291 @@
+{
+  "plan_sha256": "55694f72f3f7e65361ec6a456061b14276701fecc5427bb2dda45cfc4f664ddc",
+  "model_sha256": "f992502c8748a6236c453fb0e67d0934fe02fe2dff9a1241885bf764a89f47b8",
+  "assets": {
+    "VTI": {
+      "data": {
+        "ticker": "VTI",
+        "downloaded_utc": "2026-12-19T20:22:12.292228+00:00",
+        "sha256": "2f545806b1d267a399e6e874151a9d877d036a515a831f70564e9b545d0d73e9",
+        "source": "Yahoo Finance via yfinance, auto_adjust=False"
+      },
+      "ml": {
+        "cumulative_return": 0.571877003835789,
+        "maximum_drawdown": -0.18074314298486926,
+        "annualized_sharpe_rf_zero": 1.033516675560735,
+        "one_way_trades": 8
+      },
+      "buy_and_hold": {
+        "cumulative_return": 0.5934774293826475,
+        "maximum_drawdown": -0.19303605277793046,
+        "annualized_sharpe_rf_zero": 1.0488939091072227,
+        "one_way_trades": 2
+      },
+      "difference_percentage_points": -2.160042554685848
+    },
+    "QQQ": {
+      "data": {
+        "ticker": "QQQ",
+        "downloaded_utc": "2026-12-19T20:22:12.589083+00:00",
+        "sha256": "668e897176c557e6500561dc46821796480ee9b41598eacbdfe2f537e81960bd",
+        "source": "Yahoo Finance via yfinance, auto_adjust=False"
+      },
+      "ml": {
+        "cumulative_return": 0.4368536688766216,
+        "maximum_drawdown": -0.25400121791607366,
+        "annualized_sharpe_rf_zero": 0.706390115139481,
+        "one_way_trades": 8
+      },
+      "buy_and_hold": {
+        "cumulative_return": 0.7247851385136161,
+        "maximum_drawdown": -0.22768307643968821,
+        "annualized_sharpe_rf_zero": 0.9407443991897262,
+        "one_way_trades": 2
+      },
+      "difference_percentage_points": -28.793146963699456
+    },
+    "IWM": {
+      "data": {
+        "ticker": "IWM",
+        "downloaded_utc": "2026-12-19T20:22:12.934515+00:00",
+        "sha256": "943a662d547e66ac9860ac61e52b907bdfb1ee13e8ff57e46227869ca6c095c1",
+        "source": "Yahoo Finance via yfinance, auto_adjust=False"
+      },
+      "ml": {
+        "cumulative_return": 0.40161434271770036,
+        "maximum_drawdown": -0.2750308353758486,
+        "annualized_sharpe_rf_zero": 0.6489100291415105,
+        "one_way_trades": 4
+      },
+      "buy_and_hold": {
+        "cumulative_return": 0.419542260929882,
+        "maximum_drawdown": -0.2750308353758486,
+        "annualized_sharpe_rf_zero": 0.6692404236597549,
+        "one_way_trades": 2
+      },
+      "difference_percentage_points": -1.7927918212181648
+    },
+    "EFA": {
+      "data": {
+        "ticker": "EFA",
+        "downloaded_utc": "2026-12-19T20:22:13.222319+00:00",
+        "sha256": "bd9ebc3d23417a531849043468ac93183893c828c187a500457e03e9259aacc6",
+        "source": "Yahoo Finance via yfinance, auto_adjust=False"
+      },
+      "ml": {
+        "cumulative_return": 0.22021770133571095,
+        "maximum_drawdown": -0.15761463173443768,
+        "annualized_sharpe_rf_zero": 0.5360143397597517,
+        "one_way_trades": 8
+      },
+      "buy_and_hold": {
+        "cumulative_return": 0.44043998991656674,
+        "maximum_drawdown": -0.1405348620961283,
+        "annualized_sharpe_rf_zero": 0.8650752884133965,
+        "one_way_trades": 2
+      },
+      "difference_percentage_points": -22.02222885808558
+    },
+    "EEM": {
+      "data": {
+        "ticker": "EEM",
+        "downloaded_utc": "2026-12-19T20:22:13.517223+00:00",
+        "sha256": "8e2286c47dc3ca1d15beb99c23a609d9e3852c87df8e9e193381c3a0fc9beb7e",
+        "source": "Yahoo Finance via yfinance, auto_adjust=False"
+      },
+      "ml": {
+        "cumulative_return": 0.3640313607025658,
+        "maximum_drawdown": -0.18297113473135496,
+        "annualized_sharpe_rf_zero": 0.631406839093618,
+        "one_way_trades": 14
+      },
+      "buy_and_hold": {
+        "cumulative_return": 0.5414521822344922,
+        "maximum_drawdown": -0.243926384460584,
+        "annualized_sharpe_rf_zero": 0.7829582650708042,
+        "one_way_trades": 2
+      },
+      "difference_percentage_points": -17.74208215319264
+    },
+    "TLT": {
+      "data": {
+        "ticker": "TLT",
+        "downloaded_utc": "2026-12-19T20:22:13.891183+00:00",
+        "sha256": "b8a01049e410521cc25a5577b9abbf4d0707f5fb9d5e48654fadd98515050e9c",
+        "source": "Yahoo Finance via yfinance, auto_adjust=False"
+      },
+      "ml": {
+        "cumulative_return": -0.07381989352059237,
+        "maximum_drawdown": -0.1658802588766939,
+        "annualized_sharpe_rf_zero": -0.15138582120026597,
+        "one_way_trades": 2
+      },
+      "buy_and_hold": {
+        "cumulative_return": -0.07381989352059237,
+        "maximum_drawdown": -0.1658802588766939,
+        "annualized_sharpe_rf_zero": -0.15138582120026597,
+        "one_way_trades": 2
+      },
+      "difference_percentage_points": 0.0
+    },
+    "IEF": {
+      "data": {
+        "ticker": "IEF",
+        "downloaded_utc": "2026-12-19T20:22:14.181744+00:00",
+        "sha256": "0e7ac5c1cc42e972fa94397550a9f9b4cf1b0320889dd09539ee6d46ccf1d0c0",
+        "source": "Yahoo Finance via yfinance, auto_adjust=False"
+      },
+      "ml": {
+        "cumulative_return": 0.05741073842711364,
+        "maximum_drawdown": -0.06893834188496673,
+        "annualized_sharpe_rf_zero": 0.34781190272701396,
+        "one_way_trades": 2
+      },
+      "buy_and_hold": {
+        "cumulative_return": 0.05741073842711364,
+        "maximum_drawdown": -0.06893834188496673,
+        "annualized_sharpe_rf_zero": 0.34781190272701396,
+        "one_way_trades": 2
+      },
+      "difference_percentage_points": 0.0
+    },
+    "GLD": {
+      "data": {
+        "ticker": "GLD",
+        "downloaded_utc": "2026-12-19T20:22:14.436968+00:00",
+        "sha256": "8f063c098a8f1ee19a39fe53559777008cff6d3e2e9af550bfc4fd41da802232",
+        "source": "Yahoo Finance via yfinance, auto_adjust=False"
+      },
+      "ml": {
+        "cumulative_return": 0.6393920474848152,
+        "maximum_drawdown": -0.3949687676084893,
+        "annualized_sharpe_rf_zero": 0.8752966628196672,
+        "one_way_trades": 8
+      },
+      "buy_and_hold": {
+        "cumulative_return": 0.7641626136919801,
+        "maximum_drawdown": -0.3489211552912732,
+        "annualized_sharpe_rf_zero": 0.9656282160619455,
+        "one_way_trades": 2
+      },
+      "difference_percentage_points": -12.477056620716498
+    },
+    "VNQ": {
+      "data": {
+        "ticker": "VNQ",
+        "downloaded_utc": "2026-12-19T20:22:14.730727+00:00",
+        "sha256": "482517f952741876b32c753dd5e409295d1e8cee3da142a35429930a0553637f",
+        "source": "Yahoo Finance via yfinance, auto_adjust=False"
+      },
+      "ml": {
+        "cumulative_return": 0.14519817426498838,
+        "maximum_drawdown": -0.15834434652369433,
+        "annualized_sharpe_rf_zero": 0.37920575887142094,
+        "one_way_trades": 4
+      },
+      "buy_and_hold": {
+        "cumulative_return": 0.2246408632846415,
+        "maximum_drawdown": -0.17454818877172218,
+        "annualized_sharpe_rf_zero": 0.5111408500924314,
+        "one_way_trades": 2
+      },
+      "difference_percentage_points": -7.944268901965312
+    },
+    "HYG": {
+      "data": {
+        "ticker": "HYG",
+        "downloaded_utc": "2026-12-19T20:22:15.028227+00:00",
+        "sha256": "94b686c70529606a97ffa91d9b6b48ac1d3fa3489968e35d9858d2c9c03fc4e8",
+        "source": "Yahoo Finance via yfinance, auto_adjust=False"
+      },
+      "ml": {
+        "cumulative_return": 0.18036054434734106,
+        "maximum_drawdown": -0.0456070876846435,
+        "annualized_sharpe_rf_zero": 1.2231567970500041,
+        "one_way_trades": 2
+      },
+      "buy_and_hold": {
+        "cumulative_return": 0.18036054434734106,
+        "maximum_drawdown": -0.0456070876846435,
+        "annualized_sharpe_rf_zero": 1.2231567970500041,
+        "one_way_trades": 2
+      },
+      "difference_percentage_points": 0.0
+    },
+    "LQD": {
+      "data": {
+        "ticker": "LQD",
+        "downloaded_utc": "2026-12-19T20:22:15.332925+00:00",
+        "sha256": "86382fa5f1ff953d7fb4fa525977fd27f3ef5f6dbc5ce5bc79df0fc4de1be17c",
+        "source": "Yahoo Finance via yfinance, auto_adjust=False"
+      },
+      "ml": {
+        "cumulative_return": 0.07774589561009093,
+        "maximum_drawdown": -0.06258614579262012,
+        "annualized_sharpe_rf_zero": 0.42217863462834776,
+        "one_way_trades": 2
+      },
+      "buy_and_hold": {
+        "cumulative_return": 0.07774589561009093,
+        "maximum_drawdown": -0.06258614579262012,
+        "annualized_sharpe_rf_zero": 0.42217863462834776,
+        "one_way_trades": 2
+      },
+      "difference_percentage_points": 0.0
+    }
+  },
+  "scope": "External-asset historical robustness, not a longer untouched SPY track record or prospective validation",
+  "cost_bps_per_side": 5,
+  "sessions": 745,
+  "asset_session_observations": 8195,
+  "first_date": "2024-01-02",
+  "last_date": "2026-12-18",
+  "assets_with_positive_difference": 0,
+  "assets_with_negative_difference": 7,
+  "assets_matching_benchmark": 4,
+  "portfolio": {
+    "ml": {
+      "cumulative_return": 0.27462559855292845,
+      "maximum_drawdown": -0.09637630622083537,
+      "annualized_sharpe_rf_zero": 0.8477395933990565
+    },
+    "buy_and_hold": {
+      "cumulative_return": 0.3591088875288806,
+      "maximum_drawdown": -0.1164847442898046,
+      "annualized_sharpe_rf_zero": 0.9594795766460157
+    }
+  },
+  "paired_block_intervals": [
+    {
+      "observed_difference_percentage_points": -8.44832889759668,
+      "percentile_95_interval_percentage_points": [
+        -21.34577434982563,
+        -0.03443942283548378
+      ],
+      "block_sessions": 20,
+      "replications": 10000,
+      "interval_entirely_above_zero": false
+    },
+    {
+      "observed_difference_percentage_points": -8.44832889759668,
+      "percentile_95_interval_percentage_points": [
+        -19.70011916335689,
+        0.2722376143059565
+      ],
+      "block_sessions": 60,
+      "replications": 10000,
+      "interval_entirely_above_zero": false
+    }
+  ],
+  "limitations": [
+    "External-asset test, not extra independent years for SPY",
+    "Overlapping US stocks, correlated bonds and common market shocks; asset rows are not independent samples",
+    "Single retrospectively selected universe and under three years; regime and survivorship limitations",
+    "Block intervals assume approximate stationarity and finite-range dependence; block length is uncertain",
+    "Resampling realized net return vectors is conditional inference, not simulated executable trading paths",
+    "No adjustment for the wider history of strategy research; no guarantee of future performance",
+    "Retrospectively adjusted prices and simplified costs; cash yield zero",
+    "New assets were uninspected, but their calendar period overlaps prior SPY evaluation; not a new independent market regime",
+    "Now inspected; do not tune and reuse this panel as an untouched test"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "evaluation_type": "Previously uninspected historical holdout; not prospective paper trading",
+  "start_inclusive": "2026-01-01",
+  "end_exclusive": "2026-12-19",
+  "warmup_start": "2025-01-01",
+  "frozen_model_sha256": "f992502c8748a6236c453fb0e67d0934fe02fe2dff9a1241885bf764a89f47b8",
+  "training_cutoff": "2024-01-01",
+  "config": {
+    "model": "forest",
+    "band": 0.001
+  },
+  "features": [
+    "return_1",
+    "return_lag_1",
+    "price_to_sma_20",
+    "price_to_sma_50",
+    "momentum_5",
+    "momentum_20",
+    "volatility_20",
+    "trend_200"
+  ],
+  "cost_bps_per_side": 5,
+  "risk_free_rate": 0,
+  "annualization": 252,
+  "selection": "Evaluate the already chosen best ML challenger and the selected buy-and-hold fallback; no refitting, parameter changes, threshold search or post-result tuning",
+  "execution": "Reset initial signal state long; signal at t executes t+1 close, earns return ending t+2; starts cash, liquidates final close; benchmark identical timing",
+  "data_policy": "Download Yahoo daily prices with adjusted close; exclude 2026-12-19 and later; save raw snapshot and checksum. Fail if no 2026 data. Historical adjusted prices are not archived point-in-time quotes."
+}

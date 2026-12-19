@@ -120,3 +120,18 @@ Selection uses four expanding-training annual validation folds, 2020–2023. Mod
 **Buy-and-hold wins the declared selection rule.** The best ML challenger is the buffered Random Forest. When fitted through pre-2024 data and evaluated descriptively on the already inspected 2024–2025 period, this challenger returns **45.74%**, with **-18.76%** maximum drawdown and **1.244** zero-risk-free Sharpe at 5 bps per side. This improves on the original ML strategies but remains below buy-and-hold's **48.91%** return and **1.304** Sharpe. The experiment has not demonstrated outperformance.
 
 No untouched evaluation period exists in the current local snapshot: it ends in 2025 and its 2024–2025 segment was already inspected. The challenger configuration is now recorded for a future, separately sourced evaluation; no fresh-test claim is made. Do not repeatedly tune it against that future evaluation. A true prospective paper test also needs dated signals and archived input snapshots. The retrospective-adjustment, zero cash yield, simplistic execution/cost, small-sample and single-market limitations still apply. Thirteen tests now pass, including the executable label horizon, two-session label purging, 200-session feature causality and signal hysteresis.
+
+## Fresh historical holdout: January–December 2026
+
+The evaluation protocol was committed in `6e1837d` **before** downloading or inspecting the new data. `reports/fresh_evaluation_plan.json` freezes the endpoint, model artifact checksum, predictor list, buffer, execution rules, benchmark and costs. Run `python -m scripts.evaluate_fresh` to reproduce from the saved local snapshot; it reuses that snapshot rather than silently refreshing prices. The exact model bundle must match its recorded checksum. Neither training nor parameter selection occurs in this evaluator.
+
+Yahoo data downloaded on 2026-12-19 provides 243 evaluation sessions, **2026-01-02 through 2026-12-18**, with 2025 used only for rolling-feature warmup. The original 2016–2025 source remains unchanged. The Random Forest challenger remains fitted only on pre-2024 observations. Its signal state is reset at the holdout start as specified in the protocol, and it is compared against the selected buy-and-hold fallback using the same delayed execution and final liquidation. These results are from newly accessed historical data, not a contemporaneously recorded prospective trading run.
+
+| Frozen strategy | Cumulative net return | Maximum drawdown | Annualized Sharpe (rf=0) | One-way trades |
+| --- | ---: | ---: | ---: | ---: |
+| ML challenger | 6.8985% | -11.5663% | 0.5174 | 4 |
+| Buy-and-hold | 6.8351% | -11.6187% | 0.5079 | 2 |
+
+At the fixed 5-bps-per-side cost, the ML challenger leads by **0.0634 percentage points**, approximately 0.63 currency units per 1,000 initially invested. It was invested for 95.47% of sessions, compared with the execution-matched benchmark's 99.18%. This narrow advantage in one partial-year, single-ETF sample does **not** establish reliable or statistically significant outperformance; modest additional execution costs or data differences could erase it. No parameters were changed after seeing this holdout. It is now inspected and cannot serve as independent confirmation for subsequent tuning.
+
+Committed `reports/fresh_evaluation_report.json` records metrics and the protocol, model and source checksums. Local `data/SPY_fresh_2026.csv` and its metadata preserve the downloaded snapshot; `results/fresh_predictions.csv` and `results/fresh_*_strategy.csv` preserve forecasts, signals and trading ledgers. Vendor-adjusted historical data remains retrospective. There is still no guarantee of future performance.

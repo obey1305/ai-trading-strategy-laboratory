@@ -1,0 +1,43 @@
+{
+  "evaluation_type": "Previously uninspected historical holdout; not prospective paper trading",
+  "plan_sha256": "7bd743271e93e4f0eb4539adcd210fb84c629b52cf2c7c1ed9db4109edc00933",
+  "model_sha256": "f992502c8748a6236c453fb0e67d0934fe02fe2dff9a1241885bf764a89f47b8",
+  "data": {
+    "downloaded_utc": "2026-12-19T20:19:18.937164+00:00",
+    "source": "Yahoo Finance via yfinance, auto_adjust=False",
+    "sha256": "fadb44a079c0a62eecc0a283b3189c713ec698ace724fd8a7c476f0c38c95e67"
+  },
+  "config": {
+    "model": "forest",
+    "band": 0.001
+  },
+  "first_date": "2026-01-02",
+  "last_date": "2026-12-18",
+  "sessions": 243,
+  "cost_bps_per_side": 5,
+  "training_cutoff": "2024-01-01",
+  "strategies": {
+    "frozen_ml_challenger": {
+      "cumulative_return": 0.0689846573558357,
+      "maximum_drawdown": -0.11566251203145717,
+      "annualized_sharpe_rf_zero": 0.5173928833133669,
+      "one_way_trades": 4,
+      "held_fraction": 0.9547325102880658
+    },
+    "buy_and_hold": {
+      "cumulative_return": 0.06835078179574072,
+      "maximum_drawdown": -0.11618689740653387,
+      "annualized_sharpe_rf_zero": 0.5078867131005802,
+      "one_way_trades": 2,
+      "held_fraction": 0.9917695473251029
+    }
+  },
+  "ml_minus_benchmark_return_percentage_points": 0.06338755600949764,
+  "ml_beats_benchmark_on_net_return": true,
+  "limitations": [
+    "Single ETF and less than one calendar year; no statistical significance claim",
+    "Historical provider-adjusted prices, not archived point-in-time quotes",
+    "Frozen model remains trained only before 2024; no fresh-period refit",
+    "This holdout is now inspected; do not reuse it for independent confirmation after tuning"
+  ]
+}

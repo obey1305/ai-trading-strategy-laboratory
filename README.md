@@ -2,7 +2,7 @@
 
 Project 2 · Days 16–30 · Python, pandas, scikit-learn, Plotly
 
-**Days 16–24 implemented.** This educational project includes fixed baseline prediction models and a basic long-or-cash simulation. Broader benchmark and risk evaluation remain later steps; no profitable-strategy claim is made.
+**Days 16–27 implemented.** This educational project includes fixed baseline prediction models and a basic long-or-cash simulation. Includes a buy-and-hold comparison and basic risk metrics; no profitable-strategy claim is made.
 
 ## Setup
 
@@ -13,6 +13,7 @@ python -m pip install -r requirements-lock.txt
 python scripts/prepare_etf.py
 python -m scripts.prepare_features
 python -m scripts.train_models
+python -m scripts.evaluate_strategies
 python -m unittest discover -s tests
 ```
 
@@ -57,6 +58,24 @@ Day 24: long SPY for a positive signal, otherwise cash; no leverage or shorts. A
 
 Positive absolute returns alone do not demonstrate outperformance. Buy-and-hold comparison, drawdowns, risk-adjusted metrics, and cost sensitivity remain future work. Machine-readable metrics and confusion matrices are committed in `reports/model_report.json`; rerunning generates detailed local predictions, strategy ledgers, and model files. Seven tests cover feature causality, labels, split boundaries, scaler fitting, execution delay, costs, liquidation, cash behavior, and index alignment.
 
+## Costs, benchmark and risk metrics (Days 25–27)
+
+Day 25: the existing 5-basis-point per-side turnover charge is retained, with sensitivity at 0, 5, 10 and 25 bps. A change from cash to long or back costs once; entry and final liquidation both count. Net daily growth is `(1 + held_position * market_return) * (1 - turnover * cost_bps / 10000)`. Models remain fitted exclusively on pre-2024 observations with label-boundary purging and a training-only scaler. Feature and signal tests check causality and delayed execution. **Data limitation:** Yahoo adjusted history is retrospective and can be revised, so these checks establish causal calculations on this snapshot, not historically point-in-time data availability. Production-grade historical testing requires archived point-in-time prices/corporate actions. No stronger guarantee is claimed.
+
+Day 26: buy-and-hold uses an always-long instruction, the same execution delay, test calendar, cost assumptions and final liquidation. It enters at the second test-session close, first earns a return on the third session, and otherwise remains invested. This execution-matched benchmark deliberately excludes the initial return opportunities for all strategies; it is not the conventional purchase at the first test close. All start with wealth 1, cash earns zero, and no leverage is used.
+
+Day 27: cumulative return is compounded net wealth minus one. Drawdown is wealth divided by its running peak minus one, including initial wealth 1; maximum drawdown is the most negative observation. Annualized Sharpe is `sqrt(252) * mean(daily_net_return) / sample_std(daily_net_return)`, assuming zero risk-free return. Zero-volatility Sharpe is undefined (`null`). Annualization is a convention, not a guarantee of independent returns; no uncertainty intervals or statistical significance are asserted.
+
+Results for 2024-01-02 through 2025-12-31 (502 sessions), at 5 bps per side:
+
+| Strategy | Cumulative net return | Maximum drawdown | Annualized Sharpe (rf=0) |
+| --- | ---: | ---: | ---: |
+| Logistic regression | 8.83% | -15.92% | 0.454 |
+| Random Forest | 4.99% | -7.10% | 0.403 |
+| Buy-and-hold | 48.91% | -18.76% | 1.304 |
+
+Both models underperform buy-and-hold on return and Sharpe in this period, despite smaller drawdowns. At 10 bps per side their net returns fall to -2.22% and -0.63%, respectively. This illustrates cost sensitivity, not a profitable trading edge. The already inspected test period remains descriptive evidence, not a fresh validation set. Eleven tests cover the existing pipeline plus initial-wealth drawdown, undefined cash Sharpe, benchmark entry/exit costs, and future-signal perturbations.
+
 ## Generated files
 
 - `data/SPY_daily.csv`: original OHLC, adjusted close, volume, corporate actions when returned, and calculated returns.
@@ -67,6 +86,9 @@ Positive absolute returns alone do not demonstrate outperformance. Buy-and-hold 
 - `results/feature_report.json`: feature names, source checksum, exclusions, split dates and label counts.
 - `results/test_predictions.csv`: both models' probabilities/predictions and outcome audit columns.
 - `results/*_strategy.csv`: signal, held position, position after close, turnover, gross/net returns, and equity for each model.
+- `results/strategy_comparison.html`: standalone interactive net-equity comparison.
+- `results/strategy_report.json` and committed `reports/strategy_report.json`: benchmark, metrics and cost sensitivity.
+- `results/buy_and_hold_strategy.csv`: execution-matched benchmark ledger; model ledgers also include drawdown after evaluation.
 - `results/model_report.json` and `results/*.joblib`: evaluation summary and trained model bundles.
 
 Yahoo prices and generated source-data figures remain local and are excluded from Git. Provider access and redistribution terms apply; this repository supplies code rather than redistributing prices. Source documentation: https://github.com/ranaroussi/yfinance and https://www.ssga.com/us/en/individual/etfs/state-street-spdr-sp-500-etf-trust-spy

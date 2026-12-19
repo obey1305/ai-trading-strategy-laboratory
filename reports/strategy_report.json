@@ -1,0 +1,83 @@
+{
+  "source_sha256": "6b23caf68bca17e4e052a0e933fa83bce505126770819f57ebc1c2204528bfa9",
+  "first_date": "2024-01-02",
+  "last_date": "2025-12-31",
+  "sessions": 502,
+  "annualization_sessions": 252,
+  "annual_risk_free_rate": 0,
+  "benchmark_policy": "Always-long signal; same next-close execution, initial cash delay, final-close liquidation and per-side costs as models",
+  "strategies": {
+    "logistic_regression": {
+      "cost_sensitivity_bps_per_side": {
+        "0": {
+          "cumulative_return": 0.2112711396594953,
+          "maximum_drawdown": -0.12919403002524843,
+          "annualized_sharpe_rf_zero": 0.9616832161385603
+        },
+        "5": {
+          "cumulative_return": 0.08832909303550207,
+          "maximum_drawdown": -0.15915239878506537,
+          "annualized_sharpe_rf_zero": 0.45361157118118667
+        },
+        "10": {
+          "cumulative_return": -0.02218690298089132,
+          "maximum_drawdown": -0.20636740274019305,
+          "annualized_sharpe_rf_zero": -0.05210506478726004
+        },
+        "25": {
+          "cumulative_return": -0.29107073864290767,
+          "maximum_drawdown": -0.37725180377573,
+          "annualized_sharpe_rf_zero": -1.5355397645027526
+        }
+      }
+    },
+    "random_forest": {
+      "cost_sensitivity_bps_per_side": {
+        "0": {
+          "cumulative_return": 0.10932604555523828,
+          "maximum_drawdown": -0.05177592882173421,
+          "annualized_sharpe_rf_zero": 0.8191410276280389
+        },
+        "5": {
+          "cumulative_return": 0.049946184682593486,
+          "maximum_drawdown": -0.07102139387534379,
+          "annualized_sharpe_rf_zero": 0.402750692702747
+        },
+        "10": {
+          "cumulative_return": -0.006282553646341782,
+          "maximum_drawdown": -0.0898855847499781,
+          "annualized_sharpe_rf_zero": -0.01457889805124701
+        },
+        "25": {
+          "cumulative_return": -0.15767694220575934,
+          "maximum_drawdown": -0.18301446722439507,
+          "annualized_sharpe_rf_zero": -1.2420459122885061
+        }
+      }
+    },
+    "buy_and_hold": {
+      "cost_sensitivity_bps_per_side": {
+        "0": {
+          "cumulative_return": 0.49059870339554124,
+          "maximum_drawdown": -0.18755242410695172,
+          "annualized_sharpe_rf_zero": 1.3071438882760813
+        },
+        "5": {
+          "cumulative_return": 0.48910847734182394,
+          "maximum_drawdown": -0.18755242410695172,
+          "annualized_sharpe_rf_zero": 1.3039677746334415
+        },
+        "10": {
+          "cumulative_return": 0.48761899658745667,
+          "maximum_drawdown": -0.1875524241069515,
+          "annualized_sharpe_rf_zero": 1.300780145379956
+        },
+        "25": {
+          "cumulative_return": 0.4831550261204647,
+          "maximum_drawdown": -0.18755242410695128,
+          "annualized_sharpe_rf_zero": 1.29114912680415
+        }
+      }
+    }
+  }
+}

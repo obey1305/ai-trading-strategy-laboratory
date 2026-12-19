@@ -1,0 +1,436 @@
+{
+  "source_sha256": "6b23caf68bca17e4e052a0e933fa83bce505126770819f57ebc1c2204528bfa9",
+  "features": [
+    "return_1",
+    "return_lag_1",
+    "price_to_sma_20",
+    "price_to_sma_50",
+    "momentum_5",
+    "momentum_20",
+    "volatility_20",
+    "trend_200"
+  ],
+  "selection_rule": "Highest compounded net return across 2020-2023 walk-forward folds at 5 bps per side; ties favor first candidate (buy-and-hold)",
+  "fold_policy": "Expanding training, annual frozen model, label end strictly before fold start; cash start and liquidation each fold for all candidates",
+  "candidates": [
+    {
+      "config": {
+        "model": "buy_and_hold",
+        "band": 0.0
+      },
+      "folds": [
+        {
+          "year": 2020,
+          "training_rows": 805,
+          "latest_training_label": "2019-12-31",
+          "cumulative_return": 0.18011643127292043,
+          "maximum_drawdown": -0.33717265401236174,
+          "annualized_sharpe_rf_zero": 0.6622426544772163,
+          "trades": 2
+        },
+        {
+          "year": 2021,
+          "training_rows": 1058,
+          "latest_training_label": "2020-12-31",
+          "cumulative_return": 0.29483220291900025,
+          "maximum_drawdown": -0.051141400733232034,
+          "annualized_sharpe_rf_zero": 2.069032389980572,
+          "trades": 2
+        },
+        {
+          "year": 2022,
+          "training_rows": 1310,
+          "latest_training_label": "2021-12-31",
+          "cumulative_return": -0.1870049763053847,
+          "maximum_drawdown": -0.24508842224749916,
+          "annualized_sharpe_rf_zero": -0.7365647811176177,
+          "trades": 2
+        },
+        {
+          "year": 2023,
+          "training_rows": 1561,
+          "latest_training_label": "2022-12-30",
+          "cumulative_return": 0.2561278901271844,
+          "maximum_drawdown": -0.09974318833807805,
+          "annualized_sharpe_rf_zero": 1.8270743826580562,
+          "trades": 2
+        }
+      ],
+      "aggregate": {
+        "cumulative_return": 0.5604867842038306,
+        "maximum_drawdown": -0.33717265401236174,
+        "annualized_sharpe_rf_zero": 0.6069689582517193
+      }
+    },
+    {
+      "config": {
+        "model": "ridge_10",
+        "band": 0.0
+      },
+      "folds": [
+        {
+          "year": 2020,
+          "training_rows": 805,
+          "latest_training_label": "2019-12-31",
+          "cumulative_return": 0.048618577595559875,
+          "maximum_drawdown": -0.2598970913856604,
+          "annualized_sharpe_rf_zero": 0.3163915187759738,
+          "trades": 108
+        },
+        {
+          "year": 2021,
+          "training_rows": 1058,
+          "latest_training_label": "2020-12-31",
+          "cumulative_return": -0.014144392642478354,
+          "maximum_drawdown": -0.08285723025241976,
+          "annualized_sharpe_rf_zero": -0.1486577537853212,
+          "trades": 80
+        },
+        {
+          "year": 2022,
+          "training_rows": 1310,
+          "latest_training_label": "2021-12-31",
+          "cumulative_return": -0.17169121295068623,
+          "maximum_drawdown": -0.20601059355933948,
+          "annualized_sharpe_rf_zero": -0.7781575451316974,
+          "trades": 78
+        },
+        {
+          "year": 2023,
+          "training_rows": 1561,
+          "latest_training_label": "2022-12-30",
+          "cumulative_return": 0.08329123632274249,
+          "maximum_drawdown": -0.10485302316264089,
+          "annualized_sharpe_rf_zero": 0.8385879240391094,
+          "trades": 74
+        }
+      ],
+      "aggregate": {
+        "cumulative_return": -0.07238373117735131,
+        "maximum_drawdown": -0.2598970913856604,
+        "annualized_sharpe_rf_zero": -0.02018769960181334
+      }
+    },
+    {
+      "config": {
+        "model": "ridge_10",
+        "band": 0.001
+      },
+      "folds": [
+        {
+          "year": 2020,
+          "training_rows": 805,
+          "latest_training_label": "2019-12-31",
+          "cumulative_return": 0.22098282894161692,
+          "maximum_drawdown": -0.2780984225930755,
+          "annualized_sharpe_rf_zero": 0.9143389164236572,
+          "trades": 52
+        },
+        {
+          "year": 2021,
+          "training_rows": 1058,
+          "latest_training_label": "2020-12-31",
+          "cumulative_return": 0.01021774914085194,
+          "maximum_drawdown": -0.07432575525605467,
+          "annualized_sharpe_rf_zero": 0.1767778792391665,
+          "trades": 60
+        },
+        {
+          "year": 2022,
+          "training_rows": 1310,
+          "latest_training_label": "2021-12-31",
+          "cumulative_return": -0.1347642298457673,
+          "maximum_drawdown": -0.24655982870015847,
+          "annualized_sharpe_rf_zero": -0.5527002616896834,
+          "trades": 54
+        },
+        {
+          "year": 2023,
+          "training_rows": 1561,
+          "latest_training_label": "2022-12-30",
+          "cumulative_return": 0.15867431171167556,
+          "maximum_drawdown": -0.11590712227883215,
+          "annualized_sharpe_rf_zero": 1.4368295183660464,
+          "trades": 42
+        }
+      ],
+      "aggregate": {
+        "cumulative_return": 0.23657480937583752,
+        "maximum_drawdown": -0.2780984225930755,
+        "annualized_sharpe_rf_zero": 0.3864339252715315
+      }
+    },
+    {
+      "config": {
+        "model": "ridge_100",
+        "band": 0.0
+      },
+      "folds": [
+        {
+          "year": 2020,
+          "training_rows": 805,
+          "latest_training_label": "2019-12-31",
+          "cumulative_return": 0.01626475897534263,
+          "maximum_drawdown": -0.2780984225930756,
+          "annualized_sharpe_rf_zero": 0.19248821569871874,
+          "trades": 118
+        },
+        {
+          "year": 2021,
+          "training_rows": 1058,
+          "latest_training_label": "2020-12-31",
+          "cumulative_return": -0.004298785844218389,
+          "maximum_drawdown": -0.08664959805667272,
+          "annualized_sharpe_rf_zero": -0.02008279534314923,
+          "trades": 88
+        },
+        {
+          "year": 2022,
+          "training_rows": 1310,
+          "latest_training_label": "2021-12-31",
+          "cumulative_return": -0.18413091619715516,
+          "maximum_drawdown": -0.2179348816405352,
+          "annualized_sharpe_rf_zero": -0.8537291467162503,
+          "trades": 78
+        },
+        {
+          "year": 2023,
+          "training_rows": 1561,
+          "latest_training_label": "2022-12-30",
+          "cumulative_return": 0.0918812223636103,
+          "maximum_drawdown": -0.10485302316264156,
+          "annualized_sharpe_rf_zero": 0.9171051541775604,
+          "trades": 74
+        }
+      ],
+      "aggregate": {
+        "cumulative_return": -0.09857047996525736,
+        "maximum_drawdown": -0.2780984225930756,
+        "annualized_sharpe_rf_zero": -0.054176149614380706
+      }
+    },
+    {
+      "config": {
+        "model": "ridge_100",
+        "band": 0.001
+      },
+      "folds": [
+        {
+          "year": 2020,
+          "training_rows": 805,
+          "latest_training_label": "2019-12-31",
+          "cumulative_return": 0.3044136198263516,
+          "maximum_drawdown": -0.23998370766058408,
+          "annualized_sharpe_rf_zero": 1.122417366461288,
+          "trades": 44
+        },
+        {
+          "year": 2021,
+          "training_rows": 1058,
+          "latest_training_label": "2020-12-31",
+          "cumulative_return": -0.0075175769057160835,
+          "maximum_drawdown": -0.09094046913269516,
+          "annualized_sharpe_rf_zero": -0.06201926034205053,
+          "trades": 54
+        },
+        {
+          "year": 2022,
+          "training_rows": 1310,
+          "latest_training_label": "2021-12-31",
+          "cumulative_return": -0.12362879385988768,
+          "maximum_drawdown": -0.20972750693388198,
+          "annualized_sharpe_rf_zero": -0.48879122207633374,
+          "trades": 50
+        },
+        {
+          "year": 2023,
+          "training_rows": 1561,
+          "latest_training_label": "2022-12-30",
+          "cumulative_return": 0.15411998530614257,
+          "maximum_drawdown": -0.1496015526254112,
+          "annualized_sharpe_rf_zero": 1.3328984655674174,
+          "trades": 36
+        }
+      ],
+      "aggregate": {
+        "cumulative_return": 0.3094146949265617,
+        "maximum_drawdown": -0.23998370766058408,
+        "annualized_sharpe_rf_zero": 0.455221682197774
+      }
+    },
+    {
+      "config": {
+        "model": "forest",
+        "band": 0.0
+      },
+      "folds": [
+        {
+          "year": 2020,
+          "training_rows": 805,
+          "latest_training_label": "2019-12-31",
+          "cumulative_return": 0.021936859655679486,
+          "maximum_drawdown": -0.33717265401236185,
+          "annualized_sharpe_rf_zero": 0.22941551128719267,
+          "trades": 58
+        },
+        {
+          "year": 2021,
+          "training_rows": 1058,
+          "latest_training_label": "2020-12-31",
+          "cumulative_return": 0.07081153171509058,
+          "maximum_drawdown": -0.0634141658496884,
+          "annualized_sharpe_rf_zero": 0.7549327113783592,
+          "trades": 50
+        },
+        {
+          "year": 2022,
+          "training_rows": 1310,
+          "latest_training_label": "2021-12-31",
+          "cumulative_return": -0.21559059277919368,
+          "maximum_drawdown": -0.27355020043281075,
+          "annualized_sharpe_rf_zero": -0.8928842881715666,
+          "trades": 12
+        },
+        {
+          "year": 2023,
+          "training_rows": 1561,
+          "latest_training_label": "2022-12-30",
+          "cumulative_return": 0.19576917019113171,
+          "maximum_drawdown": -0.09974318833807838,
+          "annualized_sharpe_rf_zero": 1.5225142712107145,
+          "trades": 18
+        }
+      ],
+      "aggregate": {
+        "cumulative_return": 0.026425064785935426,
+        "maximum_drawdown": -0.33717265401236185,
+        "annualized_sharpe_rf_zero": 0.13889386409218596
+      }
+    },
+    {
+      "config": {
+        "model": "forest",
+        "band": 0.001
+      },
+      "folds": [
+        {
+          "year": 2020,
+          "training_rows": 805,
+          "latest_training_label": "2019-12-31",
+          "cumulative_return": 0.18011643127292043,
+          "maximum_drawdown": -0.33717265401236174,
+          "annualized_sharpe_rf_zero": 0.6622426544772163,
+          "trades": 2
+        },
+        {
+          "year": 2021,
+          "training_rows": 1058,
+          "latest_training_label": "2020-12-31",
+          "cumulative_return": 0.21601354783651994,
+          "maximum_drawdown": -0.05372045064373421,
+          "annualized_sharpe_rf_zero": 1.7863066305004456,
+          "trades": 12
+        },
+        {
+          "year": 2022,
+          "training_rows": 1310,
+          "latest_training_label": "2021-12-31",
+          "cumulative_return": -0.18485799904994804,
+          "maximum_drawdown": -0.24508842224749916,
+          "annualized_sharpe_rf_zero": -0.7258467446673597,
+          "trades": 2
+        },
+        {
+          "year": 2023,
+          "training_rows": 1561,
+          "latest_training_label": "2022-12-30",
+          "cumulative_return": 0.2561278901271844,
+          "maximum_drawdown": -0.09974318833807805,
+          "annualized_sharpe_rf_zero": 1.8270743826580562,
+          "trades": 2
+        }
+      ],
+      "aggregate": {
+        "cumulative_return": 0.46936740078115524,
+        "maximum_drawdown": -0.33717265401236174,
+        "annualized_sharpe_rf_zero": 0.5433021338409675
+      }
+    }
+  ],
+  "selected": {
+    "model": "buy_and_hold",
+    "band": 0.0
+  },
+  "best_ml_challenger": {
+    "model": "forest",
+    "band": 0.001
+  },
+  "old_test_descriptive_only": {
+    "selected": {
+      "0": {
+        "cumulative_return": 0.49059870339554124,
+        "maximum_drawdown": -0.18755242410695172,
+        "annualized_sharpe_rf_zero": 1.3071438882760813
+      },
+      "5": {
+        "cumulative_return": 0.48910847734182394,
+        "maximum_drawdown": -0.18755242410695172,
+        "annualized_sharpe_rf_zero": 1.3039677746334415
+      },
+      "10": {
+        "cumulative_return": 0.48761899658745667,
+        "maximum_drawdown": -0.1875524241069515,
+        "annualized_sharpe_rf_zero": 1.300780145379956
+      },
+      "25": {
+        "cumulative_return": 0.4831550261204647,
+        "maximum_drawdown": -0.18755242410695128,
+        "annualized_sharpe_rf_zero": 1.29114912680415
+      }
+    },
+    "best_ml_challenger": {
+      "0": {
+        "cumulative_return": 0.46028269454396886,
+        "maximum_drawdown": -0.18755242410695094,
+        "annualized_sharpe_rf_zero": 1.2497964636202283
+      },
+      "5": {
+        "cumulative_return": 0.45736431884887563,
+        "maximum_drawdown": -0.18755242410695117,
+        "annualized_sharpe_rf_zero": 1.2435930317225554
+      },
+      "10": {
+        "cumulative_return": 0.4544503196222911,
+        "maximum_drawdown": -0.18755242410695105,
+        "annualized_sharpe_rf_zero": 1.2373665012095174
+      },
+      "25": {
+        "cumulative_return": 0.44573453698895227,
+        "maximum_drawdown": -0.18755242410695083,
+        "annualized_sharpe_rf_zero": 1.2185519201020094
+      }
+    },
+    "buy_and_hold": {
+      "0": {
+        "cumulative_return": 0.49059870339554124,
+        "maximum_drawdown": -0.18755242410695172,
+        "annualized_sharpe_rf_zero": 1.3071438882760813
+      },
+      "5": {
+        "cumulative_return": 0.48910847734182394,
+        "maximum_drawdown": -0.18755242410695172,
+        "annualized_sharpe_rf_zero": 1.3039677746334415
+      },
+      "10": {
+        "cumulative_return": 0.48761899658745667,
+        "maximum_drawdown": -0.1875524241069515,
+        "annualized_sharpe_rf_zero": 1.300780145379956
+      },
+      "25": {
+        "cumulative_return": 0.4831550261204647,
+        "maximum_drawdown": -0.18755242410695128,
+        "annualized_sharpe_rf_zero": 1.29114912680415
+      }
+    }
+  }
+}

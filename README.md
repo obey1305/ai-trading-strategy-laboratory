@@ -96,3 +96,27 @@ Yahoo prices and generated source-data figures remain local and are excluded fro
 `auto_adjust=False` is explicit: raw OHLC and provider-adjusted close remain separate. Returns use adjusted close to account for provider split/dividend adjustments; do not add dividends again to these returns. Adjusted history may be revised and is not point-in-time historical knowledge. Volume is reported traded shares, not turnover in dollars. Date gaps for nontrading sessions are expected; checks do not prove every expected exchange session is present.
 
 Future development must use walk-forward validation within training, training-only fitted transformations, executable signals, realistic costs/slippage, and consistent buy-and-hold comparisons. Historical results are not investment advice or future-return forecasts.
+
+## Improvement experiment: executable targets and walk-forward selection
+
+Run `python -m scripts.research_improvements` after preparing the source dataset. This leaves the original baseline reports intact and writes `reports/improvement_report.json`, local research ledgers, and serialized model bundles. The selected bundle can legitimately contain `model=None` when buy-and-hold wins; it is not an ML model in that case.
+
+The new target is the return from close `t+1` to close `t+2`, matching the existing execution delay for a signal formed at close `t`. Training excludes labels ending on or after each evaluation start, including both boundary-crossing sessions. Predictors use relative moving-average features, momentum, daily volatility, lagged returns, and a 200-session relative trend. Raw price levels are omitted. The first 199 sessions are warmup. Scalers fit only training rows.
+
+The fixed search contains seven candidates: buy-and-hold; standardized Ridge regression with alpha 10 or 100; and Random Forest regression with 200 trees, depth 3, minimum leaf 50, seed 42. Each regressor uses either no buffer or a 0.001 expected-return buffer. Positions start with a long prior; predictions above the positive buffer request long, below the negative buffer request cash, and inside it retain the previous instruction. This hysteresis discourages unnecessary switching; it does not guarantee profits exceed costs.
+
+Selection uses four expanding-training annual validation folds, 2020–2023. Models are frozen within each year. Each fold starts in cash and liquidates at its end, for every candidate including the benchmark; stitched validation wealth therefore includes annual restarts. The selection objective is highest compounded validation return after 5 bps per side. Ties favor the first candidate, buy-and-hold. No candidate is selected on 2024–2025 performance. Multiple-candidate selection still creates optimism in validation results; these are not independent performance estimates.
+
+| Candidate | 2020–2023 walk-forward net return |
+| --- | ---: |
+| Buy-and-hold | 56.05% |
+| Ridge alpha 10, no buffer | -7.24% |
+| Ridge alpha 10, 0.001 buffer | 23.66% |
+| Ridge alpha 100, no buffer | -9.86% |
+| Ridge alpha 100, 0.001 buffer | 30.94% |
+| Random Forest, no buffer | 2.64% |
+| Random Forest, 0.001 buffer | 46.94% |
+
+**Buy-and-hold wins the declared selection rule.** The best ML challenger is the buffered Random Forest. When fitted through pre-2024 data and evaluated descriptively on the already inspected 2024–2025 period, this challenger returns **45.74%**, with **-18.76%** maximum drawdown and **1.244** zero-risk-free Sharpe at 5 bps per side. This improves on the original ML strategies but remains below buy-and-hold's **48.91%** return and **1.304** Sharpe. The experiment has not demonstrated outperformance.
+
+No untouched evaluation period exists in the current local snapshot: it ends in 2025 and its 2024–2025 segment was already inspected. The challenger configuration is now recorded for a future, separately sourced evaluation; no fresh-test claim is made. Do not repeatedly tune it against that future evaluation. A true prospective paper test also needs dated signals and archived input snapshots. The retrospective-adjustment, zero cash yield, simplistic execution/cost, small-sample and single-market limitations still apply. Thirteen tests now pass, including the executable label horizon, two-session label purging, 200-session feature causality and signal hysteresis.

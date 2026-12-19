@@ -1,0 +1,50 @@
+{
+  "purpose": "External-asset historical robustness, not a longer untouched SPY track record or prospective validation",
+  "tickers": [
+    "VTI",
+    "QQQ",
+    "IWM",
+    "EFA",
+    "EEM",
+    "TLT",
+    "IEF",
+    "GLD",
+    "VNQ",
+    "HYG",
+    "LQD"
+  ],
+  "universe_policy": "Fixed market proxies; exclude previously inspected SPY; correlated assets are not independent replications",
+  "warmup_start": "2023-01-01",
+  "start_inclusive": "2024-01-01",
+  "end_exclusive": "2026-12-19",
+  "model_sha256": "f992502c8748a6236c453fb0e67d0934fe02fe2dff9a1241885bf764a89f47b8",
+  "config": {
+    "model": "forest",
+    "band": 0.001
+  },
+  "features": [
+    "return_1",
+    "return_lag_1",
+    "price_to_sma_20",
+    "price_to_sma_50",
+    "momentum_5",
+    "momentum_20",
+    "volatility_20",
+    "trend_200"
+  ],
+  "training_cutoff": "2024-01-01",
+  "no_refitting": true,
+  "cost_bps_per_side": 5,
+  "execution": "Reset initial signal state long; signal at t executes t+1 close, earns return ending t+2; starts cash, liquidates final close; benchmark identical timing",
+  "missing_asset_policy": "Fail on absent, short or mismatched calendars; do not silently drop losing or unavailable assets",
+  "primary_comparison": "Difference in terminal return of equal-initial-capital, no-rebalancing 11-asset ML and buy-and-hold portfolios after costs",
+  "bootstrap": {
+    "method": "Paired circular moving-block resampling of strategy and benchmark net daily returns with synchronized date indices across every ETF",
+    "replications": 10000,
+    "seed": 42,
+    "primary_block_sessions": 20,
+    "sensitivity_block_sessions": 60,
+    "interval": "Two-sided percentile 95% confidence interval for terminal portfolio return difference, percentage points"
+  },
+  "interpretation": "If CI includes zero, positive performance is not established; CI excludes zero only supports conditional evidence under resampling assumptions, not guaranteed reliability or future profits. Regime changes, correlated proxies, costs, retrospective adjustments and prior research remain limitations."
+}

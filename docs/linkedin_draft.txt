@@ -1,25 +1,22 @@
-Trading Strategy Research Laboratory | Python Portfolio Project
+Trading Strategy Research Laboratory | Python Project
 
-I developed a research application to evaluate whether model-based trading signals improve on a buy-and-hold benchmark after transaction costs.
+I built a research application to compare model-based trading strategies with buy-and-hold after transaction costs.
 
-The project includes:
-• Logistic regression and Random Forest models
-• Technical indicators and chronological walk-forward validation
-• A long-or-cash backtester with delayed execution and transaction costs
-• An interactive Streamlit dashboard for forecasts, positions, portfolio performance and drawdowns
+The project includes logistic regression and Random Forest models, walk-forward validation, a long-or-cash backtester, and an interactive Streamlit dashboard.
 
-Evaluation emphasized training-only preprocessing, execution-aligned prediction targets, and model settings frozen before accessing new test data.
+Testing used chronological splits, training-only preprocessing, delayed execution and frozen model settings.
 
-In a broader historical evaluation across 11 previously untested ETFs from January 2024 through December 18, 2026, the equal-initial-capital portfolios returned:
-• Model-based strategy: 27.46%
-• Buy-and-hold benchmark: 35.91%
+Across 11 previously untested ETFs from January 2024 through December 18, 2026:
 
-Both results include assumed transaction costs of 5 basis points per side. The strategy underperformed on seven ETFs and matched the benchmark on four.
+• Model-based portfolio: 27.46%
+• Buy-and-hold portfolio: 35.91%
 
-The findings did not establish a reliable performance advantage. Correlated assets, overlapping market periods, retrospectively adjusted prices and simplified execution assumptions limit the conclusions.
+Both include assumed transaction costs of 5 basis points per side. The strategy underperformed on seven ETFs and matched on four.
 
-This project strengthened my experience in reproducible research, backtesting, validation and communicating results transparently—even when the benchmark performs better.
+The findings suggest that models may offer limited value when the available features do not capture stable, repeatable patterns that remain useful after trading costs. They do not prove that the data contains no patterns.
 
-Educational research only. Not investment advice or a guarantee of future performance.
+Correlated assets, overlapping periods, revised historical prices and simplified execution remain limitations.
+
+This project strengthened my skills in reproducible research, backtesting and transparent reporting.
 
 #Python #QuantitativeResearch #PortfolioAnalytics #Streamlit #DataScience

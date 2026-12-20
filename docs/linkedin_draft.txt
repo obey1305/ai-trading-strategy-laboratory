@@ -1,0 +1,26 @@
+I built an AI Trading Strategy Laboratory to test a question: can a machine learning strategy beat buy-and-hold after trading costs?
+
+The broader test did not establish an advantage.
+
+The project includes logistic regression and Random Forest baselines, technical features, walk-forward validation, a long-or-cash backtester, and an interactive Streamlit dashboard for forecasts, positions, equity curves and drawdowns.
+
+I aligned prediction targets with executable trades, delayed signals to avoid assuming same-close execution, fitted preprocessing only on training data, and included transaction costs.
+
+A frozen model narrowly led buy-and-hold on a previously uninspected 2026 SPY period: 6.90% versus 6.84%. That tiny difference did not generalize.
+
+In a broader test across 11 previously untested ETFs during January 2024–December 2026, the equal-initial-capital portfolios returned:
+• ML strategy: 27.46%
+• Buy-and-hold: 35.91%
+
+Both figures include assumed costs of 5 basis points per side. The ML strategy lagged on seven ETFs and matched on four. It beat none.
+
+Those 8,195 asset-day observations share only 745 trading dates and correlated market exposures. The assets were new, but the period overlapped earlier SPY testing. Historical adjusted prices and simplified execution assumptions also limit the conclusions.
+
+My main takeaway: a useful ML project needs credible evaluation and honest reporting, even when the benchmark wins.
+
+Code, methodology and recorded results:
+https://github.com/obey1305/ai-trading-strategy-laboratory
+
+Educational research only. Not investment advice or evidence of reliable future returns.
+
+#Python #MachineLearning #QuantitativeFinance #Streamlit #DataScience

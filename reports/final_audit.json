@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "checks": [
+    "Original source checksum unchanged",
+    "Classification training label boundary purged",
+    "Saved baseline scaler mean matches training rows only",
+    "Executable two-session training labels end before evaluation",
+    "Future-price perturbation leaves past research features unchanged",
+    "Both fresh and broad evaluation plans match unchanged model artifact"
+  ],
+  "test_command": "python -m unittest discover -s tests",
+  "limitations": [
+    "These checks do not certify every possible bias",
+    "Historical adjusted prices are not archived point-in-time quotes",
+    "Fresh and external-asset holdouts are now inspected, not prospective tests",
+    "No reliable ML outperformance established"
+  ]
+}

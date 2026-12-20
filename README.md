@@ -2,7 +2,7 @@
 
 Project 2 · Days 16–30 · Python, pandas, scikit-learn, Plotly
 
-**Days 16–27 implemented.** This educational project includes fixed baseline prediction models and a basic long-or-cash simulation. Includes a buy-and-hold comparison and basic risk metrics; no profitable-strategy claim is made.
+**Days 16–29 implemented; Day 30 publication materials prepared.** This educational project includes fixed baseline prediction models and a basic long-or-cash simulation. Includes a buy-and-hold comparison and basic risk metrics; no profitable-strategy claim is made.
 
 ## Setup
 
@@ -174,3 +174,32 @@ These are conditional intervals for realized strategy-return vectors, not synthe
 There is no defensible universal row count that guarantees reliable performance. This broader test does **not** establish superiority; the earlier 0.0634-point SPY advantage did not generalize. More favorable-data searching would weaken the evidence. Further claims need a specified economically meaningful effect, a prospective testing protocol, and additional independent future market experience. This panel is now inspected and cannot be reused as an untouched confirmation after tuning. Retrospective adjustments and simplified execution/cost assumptions still apply.
 
 Machine-readable results are in `reports/broad_evaluation_report.json`. Local `data/broad_holdout/` retains all 11 source snapshots and metadata. `results/broad_*` contains per-asset forecasts, trading ledgers, portfolio equity and a standalone interactive `broad_comparison.html`. Sixteen tests pass, including paired-bootstrap reproducibility, known compounding results, zero differences for identical strategies, and unchanged interval width when an asset is duplicated. Snapshot hashes, the frozen model hash, all 22 ledgers, date bounds and metric reconciliations were also checked.
+
+## Dashboard, final checks and publication (Days 28–30)
+
+Launch the read-only dashboard locally:
+
+```bash
+python -m streamlit run app.py
+```
+
+The default view compares the broad 11-ETF portfolio with buy-and-hold. Switch to the fresh SPY evaluation or original classification baselines. Interactive charts show recorded net equity and drawdown; ETF/model selectors expose historical forecasts, held positions, turnover and returns, with CSV/report downloads. Every view identifies its evaluation scope and limitations. No live trading or new model selection is performed. A clean checkout displays committed summary metrics; full charts and forecasts require generating the local data and ledgers. It never substitutes synthetic results.
+
+For the original baselines, run the setup commands above. To reproduce the later research locally in order:
+
+```bash
+python -m scripts.research_improvements
+python -m scripts.evaluate_fresh
+python -m scripts.evaluate_broad
+python -m scripts.audit_final
+python -m scripts.make_publication_figures
+python -m unittest discover -s tests
+```
+
+Exact fresh/broad replay requires the original local snapshots and the serialized challenger with the frozen checksum. Rebuilding an equivalent model on a different dependency version does not guarantee byte-identical serialization. The evaluator intentionally rejects a mismatched model rather than silently refitting. Because prices and model artifacts are excluded from Git, this is a code-and-recorded-results release rather than a fully self-contained archived replay; provider revisions may prevent obtaining identical historical inputs from a later download.
+
+Day 29 checks include training-only scaler state, purged label boundaries, causal feature perturbation checks, execution timing, unchanged source/model hashes and previously uninspected holdouts. The detailed verification report is `reports/final_audit.json`. Seventeen automated tests pass, including the Streamlit dashboard across all three views. These checks do not certify every possible bias, and none establishes a reliable ML edge.
+
+Day 30 materials are prepared: the repository contains methodology, limitations, reports and shareable aggregate performance charts in `docs/assets/`. Detailed source-price series and generated local ledgers remain excluded from Git. The exact proposed LinkedIn text is in `docs/linkedin_draft.txt`; **LinkedIn publication is pending user review and approval**. No post has been sent for this project.
+
+![Broad test aggregate results](docs/assets/broad_results.png)

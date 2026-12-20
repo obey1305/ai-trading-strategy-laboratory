@@ -2,3 +2,6 @@ yfinance
 pandas
 scikit-learn
 plotly
+
+streamlit
+matplotlib

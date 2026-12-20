@@ -2,7 +2,7 @@
 
 Project 2 · Days 16–30 · Python, pandas, scikit-learn, Plotly
 
-**Days 16–29 implemented; Day 30 publication materials prepared.** This educational project includes fixed baseline prediction models and a basic long-or-cash simulation. Includes a buy-and-hold comparison and basic risk metrics; no profitable-strategy claim is made.
+**Days 16–30 implemented and published.** This educational project includes fixed baseline prediction models and a basic long-or-cash simulation. Includes a buy-and-hold comparison and basic risk metrics; no profitable-strategy claim is made.
 
 ## Setup
 
@@ -200,6 +200,6 @@ Exact fresh/broad replay requires the original local snapshots and the serialize
 
 Day 29 checks include training-only scaler state, purged label boundaries, causal feature perturbation checks, execution timing, unchanged source/model hashes and previously uninspected holdouts. The detailed verification report is `reports/final_audit.json`. Seventeen automated tests pass, including the Streamlit dashboard across all three views. These checks do not certify every possible bias, and none establishes a reliable ML edge.
 
-Day 30 materials are prepared: the repository contains methodology, limitations, reports and shareable aggregate performance charts in `docs/assets/`. Detailed source-price series and generated local ledgers remain excluded from Git. The exact proposed LinkedIn text is in `docs/linkedin_draft.txt`; **LinkedIn publication is pending user review and approval**. No post has been sent for this project.
+Day 30 materials are prepared: the repository contains methodology, limitations, reports and shareable aggregate performance charts in `docs/assets/`. Detailed source-price series and generated local ledgers remain excluded from Git. The approved published text is in `docs/linkedin_draft.txt`. The repository is public and the [LinkedIn demonstration post](https://www.linkedin.com/feed/update/urn:li:activity:7540472997405614080/) includes the broad performance comparison graph.
 
 ![Broad test aggregate results](docs/assets/broad_results.png)
